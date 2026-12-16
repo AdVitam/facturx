@@ -27,7 +27,7 @@ RSpec.describe Facturx::Subprocess::Runner do
   end
 
   it 'sanitizes stderr in timeout errors' do
-    error = timeout_error('STDERR.binmode; STDERR.write("\\xFF".b); sleep 10')
+    error = timeout_error(%q(printf '\377' >&2; exec sleep 10))
 
     expect(error.details).to include(reason: :timeout, timeout: 0.2, stderr: '?')
   end
@@ -58,8 +58,9 @@ RSpec.describe Facturx::Subprocess::Runner do
     { stdout:, stderr:, exit_status:, stdout_truncated: }
   end
 
-  def timeout_error(program)
-    described_class.new(timeout: 0.2, termination_grace: 0.05).call(ruby_command(program))
+  # A shell starts in milliseconds; a Ruby child under `bundle exec` can outlive the timeout before writing.
+  def timeout_error(script)
+    described_class.new(timeout: 0.2, termination_grace: 0.05).call(['sh', '-c', script])
   rescue Facturx::Subprocess::Error => e
     e
   end
