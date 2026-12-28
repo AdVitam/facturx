@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-28
+
+### Fix
+
+- Require `pdf-reader` 2.18 or later, which fixes denial of service vulnerabilities triggered by malicious PDFs:
+  - fixed in 2.17: GHSA-5pv3-cj7j-2x53 (CVE-2026-155159), GHSA-422v-w96h-7fwf (CVE-2026-155652), GHSA-3hcv-pcvp-4p4v (CVE-2026-155650), GHSA-cfvq-g9f3-26jg (CVE-2026-155651), GHSA-j68v-w98v-5pqv (CVE-2026-155649), GHSA-4f58-q683-746g (CVE-2026-155158) and GHSA-rch6-9fhj-fjp3;
+  - fixed in 2.18: GHSA-ch63-h7wf-rxf2 (CVE-2026-159134), GHSA-8pfq-4m37-x9h7 and GHSA-gw54-prvv-3882.
+
 ## [1.2.1] - 2026-10-09
 
 ### Add
@@ -82,7 +90,8 @@ All notable changes to this project will be documented in this file.
 - Compose PDF/A-3b Factur-X documents with Ghostscript.
 - Extract embedded Factur-X XML from PDF documents.
 
-[Unreleased]: https://github.com/AdVitam/facturx/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/AdVitam/facturx/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/AdVitam/facturx/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/AdVitam/facturx/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/AdVitam/facturx/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/AdVitam/facturx/compare/v1.0.0...v1.1.0
