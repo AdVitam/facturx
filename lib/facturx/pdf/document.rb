@@ -26,7 +26,7 @@ module Facturx
           raise InvalidPdfError.new('PDF must be a byte string', reason: :invalid_input) unless pdf.is_a?(String)
 
           reader = build_reader(pdf)
-          raise encrypted_error if reader.objects.encrypted?
+          raise encrypted_error if reader.encrypted?
 
           document = new(reader)
           document.validate!

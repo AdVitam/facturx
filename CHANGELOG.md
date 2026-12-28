@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-28
+
+### Fix
+
+- Require `pdf-reader` 2.18 or later, which fixes denial of service vulnerabilities reachable through malicious PDFs: GHSA-ch63-h7wf-rxf2 (CVE-2026-159134), GHSA-8pfq-4m37-x9h7, GHSA-gw54-prvv-3882 and GHSA-rch6-9fhj-fjp3.
+
 ## [1.2.1] - 2026-10-09
 
 ### Add
@@ -82,7 +88,8 @@ All notable changes to this project will be documented in this file.
 - Compose PDF/A-3b Factur-X documents with Ghostscript.
 - Extract embedded Factur-X XML from PDF documents.
 
-[Unreleased]: https://github.com/AdVitam/facturx/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/AdVitam/facturx/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/AdVitam/facturx/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/AdVitam/facturx/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/AdVitam/facturx/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/AdVitam/facturx/compare/v1.0.0...v1.1.0

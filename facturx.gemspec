@@ -31,5 +31,5 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   spec.add_dependency 'nokogiri', '>= 1.13', '< 2'
-  spec.add_dependency 'pdf-reader', '>= 2.16', '< 3'
+  spec.add_dependency 'pdf-reader', '>= 2.18', '< 3'
 end
