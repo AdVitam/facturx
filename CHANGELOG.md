@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Change
+
+- Require Ruby 3.3 or later: Ruby 3.2 has reached its end of life.
+- Test on Ruby 4.1.
+
 ## [1.2.2] - 2026-12-28
 
 ### Fix

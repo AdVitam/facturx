@@ -23,12 +23,6 @@ module Facturx
       end
     end
 
-    module ValidatedWith
-      def with(**attributes)
-        self.class.new(**to_h, **attributes)
-      end
-    end
-
     MISSING = Object.new.freeze
     private_constant :MISSING
 
@@ -38,8 +32,6 @@ module Facturx
       collection_members = collections.map(&:to_sym).freeze
 
       Data.define(*members) do
-        include ValidatedWith
-
         define_method(:initialize) do |**attributes|
           normalized = Model.normalize_attributes(self.class.members, collection_members, attributes)
           super(**normalized)

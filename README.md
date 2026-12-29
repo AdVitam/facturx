@@ -2,7 +2,7 @@
 
 [![Gem Version](https://badge.fury.io/rb/facturx.svg)](https://rubygems.org/gems/facturx)
 [![Test](https://github.com/AdVitam/facturx/actions/workflows/test.yml/badge.svg)](https://github.com/AdVitam/facturx/actions/workflows/test.yml)
-[![Ruby](https://img.shields.io/badge/Ruby-3.2%2B-CC342D.svg)](https://www.ruby-lang.org)
+[![Ruby](https://img.shields.io/badge/Ruby-3.3%2B-CC342D.svg)](https://www.ruby-lang.org)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
 
 Build, read, validate, and compose Factur-X / ZUGFeRD invoices in Ruby.
@@ -57,7 +57,7 @@ Facturx supports Factur-X 1.09.2 / ZUGFeRD 2.5.2.
 
 ## Requirements
 
-- Ruby 3.2 or newer
+- Ruby 3.3 or newer
 - Ghostscript 9.54 or newer, `zugferd.ps`, and an RGB ICC profile for PDF composition only
 - SaxonC-HE 12.10 or newer only when `facturx-schematron` is enabled
 

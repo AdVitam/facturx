@@ -4,8 +4,6 @@ require_relative 'model/immutable'
 
 module Facturx
   Diagnostic = Data.define(:code, :term_id, :path, :message, :details) do
-    include Model::ValidatedWith
-
     def initialize(code:, message:, term_id: nil, path: nil, details: {})
       raise TypeError, 'details must be a Hash' unless details.is_a?(Hash)
 

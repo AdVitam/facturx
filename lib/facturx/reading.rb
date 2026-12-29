@@ -7,8 +7,6 @@ module Facturx
   private_constant :READING_SOURCE_TYPES
 
   Reading = Data.define(:document, :profile, :diagnostics, :source, :source_type) do
-    include Model::ValidatedWith
-
     def initialize(document:, profile:, source:, diagnostics: [], source_type: :xml)
       raise TypeError, 'source must be a byte String' unless source.is_a?(String)
       raise TypeError, 'diagnostics must be an Array' unless diagnostics.is_a?(Array)
