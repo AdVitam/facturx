@@ -19,8 +19,6 @@ module Facturx
     private_constant :LAYERS, :SEVERITIES, :ISSUE_DEFAULTS
 
     Issue = Data.define(:code, :message, :layer, :severity, :term_id, :group_id, :path, :line, :column, :details) do
-      include Model::ValidatedWith
-
       def initialize(**attributes)
         Model.validate_attributes!(self.class.members, attributes)
         attributes.fetch_values(:code, :message, :layer)
@@ -44,8 +42,6 @@ module Facturx
     end
 
     Report = Data.define(:profile, :issues) do
-      include Model::ValidatedWith
-
       def initialize(profile: nil, issues: [])
         raise TypeError, 'issues must be an Array' unless issues.is_a?(Array)
         raise TypeError, 'issues must contain validation issues' unless issues.all?(Issue)
